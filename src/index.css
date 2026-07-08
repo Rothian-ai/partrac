@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --slate: #333f48;
+    --coral: #ff585d;
+    --teal-deep: #0a5763;
+    --teal-light: #87c9cd;
+    color-scheme: light;
+  }
+
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: auto; /* Lenis handles smooth scroll */
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-white font-sans text-slate antialiased;
+    font-weight: 400;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--coral);
+    color: #fff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-display;
+    line-height: 0.94;
+  }
+
+  /* Fluid display scale */
+  .h-display {
+    font-size: clamp(3rem, 11vw, 12rem);
+  }
+  .h1 {
+    font-size: clamp(2.75rem, 7vw, 6.5rem);
+  }
+  .h2 {
+    font-size: clamp(2.25rem, 5vw, 4.5rem);
+  }
+  .h3 {
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .edge {
+    @apply mx-auto w-full max-w-edge px-edge;
+  }
+
+  .eyebrow {
+    @apply font-sans text-xs font-semibold uppercase tracking-eyebrow;
+  }
+
+  /* The signature Partrac teal-to-abyss gradient — derived from the logo wave */
+  .bg-abyss {
+    background:
+      radial-gradient(120% 120% at 15% -10%, rgba(135, 201, 205, 0.22) 0%, transparent 45%),
+      radial-gradient(130% 130% at 90% 0%, rgba(255, 88, 93, 0.12) 0%, transparent 40%),
+      linear-gradient(160deg, #0a5763 0%, #093f4a 45%, #20272d 100%);
+  }
+
+  .bg-abyss-deep {
+    background: linear-gradient(165deg, #053640 0%, #0a5763 40%, #20272d 100%);
+  }
+
+  .text-gradient-teal {
+    background: linear-gradient(100deg, #87c9cd, #3f8b95 60%, #0a5763);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hairline {
+    @apply border-t border-white/10;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  /* Media placeholder — clearly marks where a real asset belongs */
+  .media-placeholder {
+    @apply relative flex items-center justify-center overflow-hidden bg-abyss-deep;
+  }
+  .media-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(80% 80% at 50% 50%, #000 20%, transparent 75%);
+  }
+}
+
+@layer utilities {
+  .will-reveal {
+    will-change: transform, opacity;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
